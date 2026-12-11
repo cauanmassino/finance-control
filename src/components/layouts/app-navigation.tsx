@@ -141,6 +141,13 @@ export function AppNavigation({
       icon: "◫",
       matches: (path) => path.startsWith(`/${locale}/accounts`),
     },
+        {
+      href: `/${locale}/investments`,
+      labelPt: "Investimentos",
+      labelEn: "Investments",
+      icon: "↗",
+      matches: (path) => path.startsWith(`/${locale}/investments`),
+    },
     {
       href: `/${locale}/cards`,
       labelPt: "Cartões",

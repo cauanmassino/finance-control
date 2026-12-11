@@ -39,6 +39,12 @@ const navigationItems = [
     icon: "▣",
   },
   {
+    href: "/investments",
+    label: "Investimentos",
+    labelEn: "Investments",
+    icon: "↗",
+  },
+  {
     href: "/cards",
     label: "Cartões",
     labelEn: "Cards",
