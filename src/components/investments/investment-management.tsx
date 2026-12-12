@@ -1,4 +1,5 @@
 import {setInvestmentPaused} from "@/app/[locale]/(app)/investments/actions";
+import {InvestmentActionsMenu} from "@/components/investments/investment-actions-menu";
 import {InvestmentDeleteForm} from "@/components/investments/investment-delete-form";
 
 type InvestmentManagementProps = {
@@ -26,6 +27,24 @@ export function InvestmentManagement({
   const canResume = investment.status === "paused";
   const hasPauseButton = canPause || canResume;
 
+  const pauseItem = hasPauseButton ? (
+    <form action={setInvestmentPaused}>
+      <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="investment_id" value={investment.id} />
+      <input type="hidden" name="paused" value={canPause ? "true" : "false"} />
+
+      <button
+        type="submit"
+        role="menuitem"
+        className={`flex w-full items-center rounded-lg px-3 py-2 text-left text-xs font-semibold transition hover:bg-white/[0.06] ${
+          canPause ? "text-amber-200" : "text-emerald-200"
+        }`}
+      >
+        {canPause ? "Pausar" : "Retomar"}
+      </button>
+    </form>
+  ) : null;
+
   return (
     <div className="space-y-3">
       {variant === "full" ? (
@@ -45,36 +64,20 @@ export function InvestmentManagement({
         </div>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-2">
-        {hasPauseButton ? (
-          <form action={setInvestmentPaused}>
-            <input type="hidden" name="locale" value={locale} />
-            <input type="hidden" name="investment_id" value={investment.id} />
-            <input type="hidden" name="paused" value={canPause ? "true" : "false"} />
-
-            <button
-              type="submit"
-              className={`flex min-h-10 w-full items-center justify-center rounded-xl border px-3 text-xs font-semibold transition ${
-                canPause
-                  ? "border-amber-300/25 text-amber-200 hover:bg-amber-300/10"
-                  : "border-emerald-300/30 text-emerald-200 hover:bg-emerald-300/10"
-              }`}
-            >
-              {canPause ? "Pausar" : "Retomar"}
-            </button>
-          </form>
-        ) : null}
-
-        <InvestmentDeleteForm
-          locale={locale}
-          investmentId={investment.id}
-          investmentName={investment.name}
-          eventCount={eventCount}
-          scheduleCount={scheduleCount}
-          linkedCount={linkedCount}
-          fullWidth={!hasPauseButton}
-        />
-      </div>
+      <InvestmentActionsMenu
+        pauseItem={pauseItem}
+        deleteForm={
+          <InvestmentDeleteForm
+            locale={locale}
+            investmentId={investment.id}
+            investmentName={investment.name}
+            eventCount={eventCount}
+            scheduleCount={scheduleCount}
+            linkedCount={linkedCount}
+            fullWidth
+          />
+        }
+      />
     </div>
   );
 }
